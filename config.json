@@ -1,1 +1,13 @@
-{"myvar": 5}
+{
+  "harshness": "balanced",
+  "cards_target": 1,
+  "base_credit": 50,
+  "ignore_data_before": null,
+  "colour_theme": "green",
+  "style": "ring",
+  "show_on": {
+    "main": true,
+    "deck": true,
+    "stats": true
+  }
+}
