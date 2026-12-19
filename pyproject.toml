@@ -1,0 +1,19 @@
+[tool.pytest.ini_options]
+pythonpath = ["addon"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+extraPaths = ["addon"]
+
+[tool.ruff]
+src = ["addon"]
+
+[tool.ruff.lint]
+extend-select = ["D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
