@@ -3,24 +3,25 @@
 from datetime import date
 from typing import Any
 
-from aqt import mw
+from aqt import gui_hooks, mw
+from aqt.deckbrowser import DeckBrowser, DeckBrowserContent
 from aqt.qt import QAction, qconnect
 from aqt.utils import showInfo
 
+from .display import ring_html
 from .history import daily_counts
 from .scoring import PRESET_K, current_score
 
 
-def show_score() -> None:
-    """Show the collection's consistency score in a popup (temporary, until Part 4)."""
+def compute_score() -> float | None:
+    """Computes consistency score for the collection."""
     config: dict[str, Any] | None = mw.addonManager.getConfig(__name__)
+
     if config is None:
-        showInfo("Consistency Score: couldn't read config.json")
-        return
+        return None
 
     if mw.col is None:
-        showInfo("Cannot read collection")
-        return
+        return None
 
     ignore_text: str | None = config.get("ignore_data_before")
     ignore_date: date | None = None
@@ -40,12 +41,33 @@ def show_score() -> None:
     target: int = config.get("cards_target", 1)
     k: float = PRESET_K.get(config.get("harshness", "balanced"), PRESET_K["balanced"])
 
-    score: float | None = current_score(counts, today, target, base, k)
+    return current_score(counts, today, target, base, k)
+
+
+def show_score() -> None:
+    """Show the collection's consistency score in a popup (temporary, until Part 4)."""
+    score: float | None = compute_score()
 
     if score is None:
         showInfo("No history")
     else:
         showInfo(f"Consistency percentage: {round(score * 100)}%")
+
+
+def on_home_render(deck_browser: DeckBrowser, content: DeckBrowserContent) -> None:
+    """Render consistency score graph on home page."""
+    # If user sets show ring to false in settings it should not appear
+    config: dict[str, Any] | None = mw.addonManager.getConfig(__name__)
+    if config is None or not config.get("show_on", {}).get("main", True):
+        return
+
+    score: float | None = compute_score()
+
+    if score is not None:
+        content.stats += ring_html(score)
+
+
+gui_hooks.deck_browser_will_render_content.append(on_home_render)
 
 
 action = QAction("Consistency Score", mw)
