@@ -3,6 +3,8 @@
 from typing import Final
 
 MAX_FORGIVEN_CREDIT: Final = 0.5
+BOOTSTRAP_DAYS: Final = 30
+PRESET_K: Final = {"gentle": 0.05, "balanced": 0.10, "strict": 0.20}
 
 
 def day_credits(counts: list[int], target: int, base: float) -> list[float]:
@@ -30,3 +32,31 @@ def day_credits(counts: list[int], target: int, base: float) -> list[float]:
         credits.append(value)
 
     return credits
+
+
+def daily_scores(credits: list[float], k: float) -> list[float]:
+    """Turn day credits into a consistency score for every day.
+
+    Days up to ``BOOTSTRAP_DAYS`` score the average credit so far. After
+    that, each day's score is ``k * credit + (1 - k) * previous score``.
+
+    Args:
+        credits: Day credits from ``day_credits``, oldest first.
+        k: Smoothing weight from ``PRESET_K``. Larger values make old days
+            fade faster.
+
+    Returns:
+        One score between 0 and 1 per day, in the same order as ``credits``.
+    """
+    scores: list[float] = []
+    total: float = 0
+
+    for i, credit in enumerate(credits):
+        if i < BOOTSTRAP_DAYS:
+            total += credit
+            score = total / (i + 1)
+        else:
+            score = k * credit + (1 - k) * scores[-1]
+        scores.append(score)
+
+    return scores
