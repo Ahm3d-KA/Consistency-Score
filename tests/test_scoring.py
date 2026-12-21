@@ -1,6 +1,7 @@
+import pytest
 from pytest import approx
 
-from scoring import day_credits
+from scoring import PRESET_K, daily_scores, day_credits
 
 # Defaults from config.json: cards_target 1, base_credit 50 (%).
 DEFAULT_TARGET = 1
@@ -35,3 +36,51 @@ def test_forgiven_day_uses_base_when_base_is_below_half():
 
 def test_forgiven_day_is_capped_at_half_when_base_is_higher():
     assert day_credits([5, 0, 5], DEFAULT_TARGET, base=0.9) == approx([1, 0.5, 1])
+
+
+ACTIVE = 1
+MISSED = 0
+
+
+def final_percent(counts: list[int], preset: str = "balanced") -> int:
+    """Run the whole pipeline and return the last day's score as a percent."""
+    credits = day_credits(counts, DEFAULT_TARGET, DEFAULT_BASE)
+    return round(daily_scores(credits, PRESET_K[preset])[-1] * 100)
+
+
+def test_bootstrap_is_average_of_credits():
+    assert final_percent([ACTIVE] * 8 + [MISSED] * 2) == 80
+
+
+def test_bootstrap_includes_forgiven_day():
+    assert final_percent([ACTIVE, MISSED, ACTIVE]) == 83
+
+
+def test_bootstrap_two_misses_not_forgiven():
+    assert final_percent([ACTIVE, MISSED, MISSED, ACTIVE]) == 50
+
+
+def test_thirty_active_days_is_perfect():
+    assert final_percent([ACTIVE] * 30) == 100
+
+
+def test_day_31_is_first_smoothed_day():
+    assert final_percent([ACTIVE] * 30 + [MISSED]) == 90
+
+
+@pytest.mark.parametrize(
+    ("preset", "expected"), [("gentle", 70), ("balanced", 48), ("strict", 21)]
+)
+def test_week_break_after_two_months(preset, expected):
+    assert final_percent([ACTIVE] * 60 + [MISSED] * 7, preset) == expected
+
+
+@pytest.mark.parametrize(
+    ("preset", "expected"), [("gentle", 21), ("balanced", 4), ("strict", 0)]
+)
+def test_month_break_after_two_months(preset, expected):
+    assert final_percent([ACTIVE] * 60 + [MISSED] * 30, preset) == expected
+
+
+def test_regular_single_misses_stay_high():
+    assert final_percent(([ACTIVE] * 9 + [MISSED]) * 6) == 87
