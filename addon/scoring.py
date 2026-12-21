@@ -60,3 +60,41 @@ def daily_scores(credits: list[float], k: float) -> list[float]:
         scores.append(score)
 
     return scores
+
+
+def current_score(
+    counts: list[int], today: int, target: int, base: float, k: float
+) -> float | None:
+    """Return the score to display, without letting today lower it.
+
+    The score is computed up to yesterday and, if any cards were reviewed
+    today, again with today included. The higher of the two is returned.
+
+    Args:
+        counts: Cards reviewed on each completed day, oldest first. Excludes
+            today.
+        today: Cards reviewed so far today.
+        target: Cards needed in a day for full credit. At least 1.
+        base: Minimum credit for any active day, as a fraction.
+        k: Smoothing weight from ``PRESET_K``.
+
+    Returns:
+        The score between 0 and 1, or ``None`` if there are no reviews at all.
+    """
+    if not counts and today == 0:
+        return None
+
+    if not counts:
+        credits: list[float] = day_credits([today], target, base)
+        return daily_scores(credits, k)[-1]
+
+    credits = day_credits(counts, target, base)
+    yesterday_score: float = daily_scores(credits, k)[-1]
+
+    if today == 0:
+        return yesterday_score
+
+    new_count: list[int] = counts + [today]
+    credits = day_credits(new_count, target, base)
+    scores: list[float] = daily_scores(credits, k)
+    return max(scores[-1], yesterday_score)
