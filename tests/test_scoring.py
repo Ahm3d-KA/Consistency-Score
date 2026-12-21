@@ -1,7 +1,7 @@
 import pytest
 from pytest import approx
 
-from scoring import PRESET_K, daily_scores, day_credits
+from scoring import PRESET_K, current_score, daily_scores, day_credits
 
 # Defaults from config.json: cards_target 1, base_credit 50 (%).
 DEFAULT_TARGET = 1
@@ -15,9 +15,7 @@ def test_partial_credit_rises_to_target_and_caps():
 
 
 def test_single_missed_day_between_active_days_is_forgiven():
-    assert day_credits([5, 0, 5], DEFAULT_TARGET, DEFAULT_BASE) == approx(
-        [1, 0.5, 1]
-    )
+    assert day_credits([5, 0, 5], DEFAULT_TARGET, DEFAULT_BASE) == approx([1, 0.5, 1])
 
 
 def test_two_missed_days_in_a_row_are_not_forgiven():
@@ -84,3 +82,33 @@ def test_month_break_after_two_months(preset, expected):
 
 def test_regular_single_misses_stay_high():
     assert final_percent(([ACTIVE] * 9 + [MISSED]) * 6) == 87
+
+
+BALANCED_K = PRESET_K["balanced"]
+
+
+def shown_percent(counts: list[int], today: int, target: int = DEFAULT_TARGET) -> int:
+    """Return the displayed score as a whole-number percent."""
+    score = current_score(counts, today, target, DEFAULT_BASE, BALANCED_K)
+    assert score is not None
+    return round(score * 100)
+
+
+def test_partial_day_today_does_not_lower_score():
+    assert shown_percent([20] * 60, today=1, target=20) == 100
+
+
+def test_nothing_yet_today_shows_score_up_to_yesterday():
+    assert shown_percent([ACTIVE] * 30 + [MISSED], today=0) == 90
+
+
+def test_reviewing_today_forgives_yesterday():
+    assert shown_percent([ACTIVE] * 30 + [MISSED], today=1) == 96
+
+
+def test_no_history_returns_none():
+    assert current_score([], 0, DEFAULT_TARGET, DEFAULT_BASE, BALANCED_K) is None
+
+
+def test_only_today_scores_today_alone():
+    assert shown_percent([], today=1) == 100
