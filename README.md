@@ -1,1 +1,95 @@
-# Consistency-Score
+# Consistency Score for Anki
+
+**A forgiving consistency score for Anki, instead of a streak.**
+
+Adds a consistency score to Anki that shows how consistent you have been over the past few months. I really like having a streak, but a super long streak is stressful, and I know if it resets to 0 I might lose some motivation. So I've created this add-on, which makes it a bit easier on you when you lose your streak.
+
+<p align="center"><img src="screenshots/all-styles-light-green.png" alt="The ring, pill and bar styles"><br>
+<em>Three display styles: ring, pill and bar</em></p>
+
+- [Video Demonstration](#video-demonstration)
+- [Installation](#installation)
+  - [AnkiWeb](#installation)
+- [Documentation](#documentation)
+- [Building](#building)
+- [Contributing](#contributing)
+- [Privacy](#privacy)
+- [License and Credits](#license-and-credits)
+
+## Video Demonstration
+Find the video explaining this plugin here
+
+## Installation
+Install this plugin via AnkiWeb
+
+## Documentation
+
+### How the score works
+Every day gets a credit between 0 and 1. 1 means you hit your target number of reviews. 0 means you did no reviews that day. These credits impact your consistency score. Recent days have a larger impact on your score. 
+
+| Preset | Reacts |
+|---|---|
+| Gentle | slowest: small dips, slow recovery |
+| Balanced | medium |
+| Responsive | fastest: big dips, fast recovery |
+
+If your score drops below 50% on Gentle or Balanced, the number is replaced with "Keep going", and before you have any reviews it shows "Get started":
+
+<p align="center"><img src="screenshots/low-score-hidden-light-green.png" alt="Low score hidden behind &quot;Keep going&quot;"></p>
+
+### Settings
+Go to **Tools → Add-ons**, select **Consistency Score**, and click **Config**. You'll see a list like this:
+
+```json
+{
+    "base_credit": 50,
+    "cards_target": 1,
+    "colour_theme": "green",
+    "harshness": "balanced",
+    "ignore_data_before": null,
+    "show_on": {"deck": true, "main": true, "stats": true},
+    "style": "ring"
+}
+```
+
+To change a setting, only edit the value after the colon, then click **OK**. A few rules keep it working:
+
+- **Words go in quotes:** `"blue"`, not `blue`.
+- **Numbers have no quotes:** `20`, not `"20"`.
+- **On/off is `true` or `false`**, lowercase and without quotes.
+- **`null` means "not set".**
+- **Don't delete the commas** at the ends of lines.
+
+If you make a mistake, click **Restore Defaults** to start again.
+
+| Setting | What it does | Values |
+|---|---|---|
+| `style` | How the score looks | `"ring"`, `"pill"` or `"bar"` |
+| `colour_theme` | The colour | `"green"` or `"blue"` |
+| `harshness` | How fast the score reacts to missed and studied days | `"gentle"`, `"balanced"` or `"responsive"` |
+| `cards_target` | How many cards count as a full day | a number, e.g. `20` |
+| `base_credit` | How much a day counts if you review at least one card, as a percentage | a number from `0` to `100` |
+| `ignore_data_before` | Ignore reviews before this date | a date like `"2026-01-31"`, or `null` to use all your history |
+| `show_on` | Where the score appears: `main` is the home screen, `deck` is each deck's screen | `true` (show) or `false` (hide) |
+
+<p align="center"><img src="screenshots/all-styles-dark-blue.png" alt="All styles in the blue theme, dark mode"></p>
+
+## Building
+To build the `.ankiaddon` file yourself, run this from the repository root:
+
+```sh
+cd addon && zip -r ../consistency-score.ankiaddon . -x "meta.json" "__pycache__/*"
+```
+
+Install it from **Tools → Add-ons → Install from file**.
+
+## Contributing
+Report bugs and ideas in [GitHub Issues](https://github.com/Ahm3d-KA/Consistency-Score/issues).
+
+## Privacy
+This add-on never sends data anywhere. Everything is computed locally from your review log, and nothing is stored outside Anki's own add-on settings.
+
+## License and Credits
+Inspired by Medito's consistency score.
+
+Licensed under the [GNU Affero General Public License v3.0](LICENSE).

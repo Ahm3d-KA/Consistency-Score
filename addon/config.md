@@ -1,5 +1,17 @@
 ### Consistency Score settings
 
+Only change the value after each colon, then click OK. To keep it working:
+
+- Words go in quotes: `"blue"`, not `blue`.
+- Numbers have no quotes: `20`, not `"20"`.
+- On/off is `true` or `false`, lowercase and without quotes.
+- `null` means "not set".
+- Don't delete the commas at the ends of lines.
+
+If something breaks, click Restore Defaults.
+
+### What each setting does
+
 - **`harshness`**: how quickly your score reacts to missed and studied days: `"gentle"` (slowest), `"balanced"` or `"responsive"` (fastest).
 - **`cards_target`**: how many cards you need to review in a day to get maximum credit.
 - **`base_credit`**: the minimum credit a day earns if you review at least one card.
