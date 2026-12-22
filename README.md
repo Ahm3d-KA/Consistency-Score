@@ -2,7 +2,8 @@
 
 Adds a consistency score for Anki which tells shows you consistent you have been over the past few months. I really like having a streak but having a super long streak is stressful and I know if it resets to 0 I might lose some motivation. So I've created this plugin which makes it a bit easier for you when you lose your streak
 
-<p align="center"><img src="screenshots/all-styles-light-green.png" alt="The ring, pill and bar styles"></p>
+<p align="center"><img src="screenshots/all-styles-light-green.png" alt="The ring, pill and bar styles"><br>
+<em>Three display styles: ring, pill and bar</em></p>
 
 - [Video Demonstration](#video-demonstration)
 - [Installation](#installation)
@@ -81,16 +82,6 @@ Install it from **Tools → Add-ons → Install from file**.
 
 ## Contributing
 Report bugs and ideas in [GitHub Issues](https://github.com/Ahm3d-KA/Consistency-Score/issues).
-
-To work on the code, set up the development tools and run the checks:
-
-```sh
-python -m venv .venv
-.venv/bin/pip install -r requirements-dev.txt
-.venv/bin/ruff check . && .venv/bin/pyright && .venv/bin/pytest
-```
-
-Every pull request runs the same checks in CI.
 
 ## License and Credits
 Inspired by Medito's consistency score.
