@@ -2,17 +2,20 @@
 
 Adds a consistency score for Anki which tells shows you consistent you have been over the past few months. I really like having a streak but having a super long streak is stressful and I know if it resets to 0 I might lose some motivation. So I've created this plugin which makes it a bit easier for you when you lose your streak
 
+![The ring, pill and bar styles](screenshots/all-styles-light-green.png)
+
 ## How the score works
 Every day gets a credit between 0 and 1. 1 means you hit your target number of reviews. 0 means you did no reviews that day. These credits impact your consistency score. Recent days have a larger impact on your score. 
 
-┌────────────┬──────┬────────────────────────────────────┐
-│   Preset   │  k (remove k)  │               Reacts               │
-├────────────┼──────┼────────────────────────────────────┤
-│ Gentle     │ 0.05 │ slowest: small dips, slow recovery │
-├────────────┼──────┼────────────────────────────────────┤
-│ Balanced   │ 0.10 │ medium (Medito's value)            │
-├────────────┼──────┼────────────────────────────────────┤
-│ Responsive │ 0.20 │ fastest: big dips, fast recovery   │
+| Preset | Reacts |
+|---|---|
+| Gentle | slowest: small dips, slow recovery |
+| Balanced | medium (Medito's value) |
+| Responsive | fastest: big dips, fast recovery |
+
+If your score drops below 50% on Gentle or Balanced, the number is replaced with "Keep going", and before you have any reviews it shows "Get started":
+
+![Low score hidden behind "Keep going"](screenshots/low-score-hidden-light-green.png)
 
 ## Installation
 Install this plugin via AnkiWeb
@@ -21,6 +24,19 @@ Install this plugin via AnkiWeb
 Find the video explaining this plugin here
 
 ## Settings
+Open Tools → Add-ons → Consistency Score → Config to change these.
+
+| Setting | What it does |
+|---|---|
+| `harshness` | How fast the score reacts: `"gentle"`, `"balanced"` or `"responsive"` |
+| `cards_target` | Cards per day that count as a full day |
+| `base_credit` | How much (0–100%) a day counts if you review at least one card |
+| `ignore_data_before` | Ignore reviews before a date, e.g. `"2026-01-31"`, or `null` for all history |
+| `colour_theme` | `"green"` or `"blue"` |
+| `style` | `"ring"`, `"pill"` or `"bar"` |
+| `show_on` | Turn the score on or off for the home screen (`main`) and deck screens (`deck`) |
+
+![All styles in the blue theme, dark mode](screenshots/all-styles-dark-blue.png)
 
 ## Credits and license 
 Inspired by Medito consistency score. 
