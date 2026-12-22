@@ -1,6 +1,8 @@
 # Consistency Score for Anki
 
-Adds a consistency score for Anki which tells shows you consistent you have been over the past few months. I really like having a streak but having a super long streak is stressful and I know if it resets to 0 I might lose some motivation. So I've created this plugin which makes it a bit easier for you when you lose your streak
+**A forgiving consistency score for Anki, instead of a streak.**
+
+Adds a consistency score to Anki that shows how consistent you have been over the past few months. I really like having a streak, but a super long streak is stressful, and I know if it resets to 0 I might lose some motivation. So I've created this add-on, which makes it a bit easier on you when you lose your streak.
 
 <p align="center"><img src="screenshots/all-styles-light-green.png" alt="The ring, pill and bar styles"><br>
 <em>Three display styles: ring, pill and bar</em></p>
