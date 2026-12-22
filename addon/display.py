@@ -40,6 +40,69 @@ RING_CSS: Final = """
 </style>
 """
 
+PILL_SIZE: Final = 28
+PILL_CSS: Final = """
+<style>
+  .cs-pill-row { display: flex; justify-content: center; margin-top: 16px; }
+  .cs-pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px 7px 8px;
+             border-radius: 999px; background: #ffffff; color: #0a0a0a;
+             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 14px rgba(0, 0, 0, 0.08);
+             font-variant-numeric: tabular-nums; }
+  .nightMode .cs-pill { background: #1f1f1f; color: #fafafa;
+                        border: 1px solid rgba(255, 255, 255, 0.08);
+                        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+  .cs-pill svg { display: block; transform: rotate(-90deg); flex: none; }
+  .cs-pill circle { fill: none; stroke-width: 11; }
+  .cs-pill .cs-track { stroke: var(--cs-track); }
+  .cs-pill .cs-fill { stroke: var(--cs-fill); stroke-linecap: round; }
+  .cs-hidden .cs-pill .cs-fill { stroke: var(--cs-soft); }
+  .cs-pill-pct { font-size: 21px; font-weight: 600; }
+  .cs-pill-msg { font-size: 15px; font-weight: 600; }
+  .cs-hidden .cs-pill svg { filter: blur(0.6px); }
+</style>
+"""
+
+
+def pill_html(score: float, theme: str, message: str | None) -> str:
+    """Return the pill widget for a score.
+
+    Args:
+        score: The consistency score, between 0 and 1.
+        theme: Theme provided from user's config.
+        message: Blurs ring and hides score if there is a message
+
+    Returns:
+        The pill's CSS and HTML, ready to append to the home screen.
+    """
+    filled: float = (
+        score * RING_CIRCUMFERENCE if message is None else RING_CIRCUMFERENCE
+    )
+
+    # Setting the theme and updating the CSS, use green theme if invalid key
+    colours: dict[str, str] = THEMES.get(theme, THEMES["green"])
+    theme_css: str = f"""<style>
+    .cs-pill-row {{ --cs-fill: {colours["fill"]}; --cs-track: {colours["track"]}; --cs-soft: {colours["soft"]}; }}
+    .nightMode .cs-pill-row {{ --cs-fill: {colours["fill_dark"]}; --cs-track: {colours["track_dark"]}; --cs-soft: {colours["soft_dark"]}; }}
+</style>"""
+
+    # Blur ring if there is a message to display
+    hidden_class: str = " cs-hidden" if message is not None else ""
+    percent: int = round(score * 100)
+    label: str = (
+        f'<span class="cs-pill-pct">{percent}%</span>'
+        if message is None
+        else f'<span class="cs-pill-msg">{message.replace("<br>", " ")}</span>'
+    )
+    html: str = f"""<div class="cs-pill-row{hidden_class}"><span class="cs-pill">
+            <svg width="{PILL_SIZE}" height="{PILL_SIZE}" viewBox="0 0 100 100">
+            <circle class="cs-track" cx="50" cy="50" r="{RING_RADIUS}"/>
+            <circle class="cs-fill" cx="50" cy="50" r="{RING_RADIUS}" stroke-dasharray="{filled} {RING_CIRCUMFERENCE}"/>
+            </svg>
+            {label}
+        </span></div>"""
+
+    return PILL_CSS + theme_css + html
+
 
 def ring_html(score: float, theme: str, message: str | None) -> str:
     """Return the ring widget (mockup A2) for a score.

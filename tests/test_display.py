@@ -1,6 +1,6 @@
 import pytest
 
-from display import RING_CIRCUMFERENCE, THEMES, ring_html
+from display import RING_CIRCUMFERENCE, THEMES, pill_html, ring_html
 
 HIDDEN_ROW = 'class="cs-ring-row cs-hidden"'
 
@@ -44,3 +44,44 @@ def test_unknown_theme_falls_back_to_green():
 def test_ring_fill_matches_score():
     html: str = ring_html(0.5, "green", message=None)
     assert f'stroke-dasharray="{0.5 * RING_CIRCUMFERENCE} {RING_CIRCUMFERENCE}"' in html
+
+
+HIDDEN_PILL = 'class="cs-pill-row cs-hidden"'
+
+
+@pytest.mark.parametrize("theme", list(THEMES))
+@pytest.mark.parametrize("message", [None, "Keep<br>going", "Get<br>started"])
+def test_every_theme_renders_as_pill(theme: str, message: str | None):
+    html: str = pill_html(0.84, theme, message)
+    assert 'class="cs-pill"' in html
+
+
+def test_shown_pill_has_percent_and_no_blur():
+    html: str = pill_html(0.84, "green", message=None)
+    assert ">84%<" in html
+    assert HIDDEN_PILL not in html
+
+
+def test_hidden_pill_shows_message_on_one_line():
+    html: str = pill_html(0.11, "green", message="Keep<br>going")
+    assert HIDDEN_PILL in html
+    assert ">Keep going<" in html
+    assert "11%" not in html
+
+
+def test_hidden_pill_ring_is_drawn_full():
+    html: str = pill_html(0.11, "green", message="Keep<br>going")
+    assert f'stroke-dasharray="{RING_CIRCUMFERENCE} {RING_CIRCUMFERENCE}"' in html
+
+
+@pytest.mark.parametrize("theme", list(THEMES))
+def test_pill_has_light_and_dark_shades(theme: str):
+    html: str = pill_html(0.84, theme, message=None)
+    assert THEMES[theme]["fill"] in html
+    assert ".nightMode .cs-pill-row" in html
+    assert THEMES[theme]["fill_dark"] in html
+
+
+def test_pill_does_not_get_the_ring_blur():
+    html: str = pill_html(0.11, "green", message="Keep<br>going")
+    assert "blur(2px)" not in html
