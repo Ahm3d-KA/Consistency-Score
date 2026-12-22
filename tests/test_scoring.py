@@ -1,7 +1,7 @@
 import pytest
 from pytest import approx
 
-from scoring import PRESET_K, current_score, daily_scores, day_credits
+from scoring import PRESETS, current_score, daily_scores, day_credits
 
 # Defaults from config.json: cards_target 1, base_credit 50 (%).
 DEFAULT_TARGET = 1
@@ -43,7 +43,7 @@ MISSED = 0
 def final_percent(counts: list[int], preset: str = "balanced") -> int:
     """Run the whole pipeline and return the last day's score as a percent."""
     credits = day_credits(counts, DEFAULT_TARGET, DEFAULT_BASE)
-    return round(daily_scores(credits, PRESET_K[preset])[-1] * 100)
+    return round(daily_scores(credits, PRESETS[preset])[-1] * 100)
 
 
 def test_bootstrap_is_average_of_credits():
@@ -67,14 +67,14 @@ def test_day_31_is_first_smoothed_day():
 
 
 @pytest.mark.parametrize(
-    ("preset", "expected"), [("gentle", 70), ("balanced", 48), ("responsive", 21)]
+    ("preset", "expected"), [("gentle", 85), ("balanced", 48), ("challenging", 5)]
 )
 def test_week_break_after_two_months(preset, expected):
     assert final_percent([ACTIVE] * 60 + [MISSED] * 7, preset) == expected
 
 
 @pytest.mark.parametrize(
-    ("preset", "expected"), [("gentle", 21), ("balanced", 4), ("responsive", 0)]
+    ("preset", "expected"), [("gentle", 50), ("balanced", 4), ("challenging", 0)]
 )
 def test_month_break_after_two_months(preset, expected):
     assert final_percent([ACTIVE] * 60 + [MISSED] * 30, preset) == expected
@@ -84,12 +84,12 @@ def test_regular_single_misses_stay_high():
     assert final_percent(([ACTIVE] * 9 + [MISSED]) * 6) == 87
 
 
-BALANCED_K = PRESET_K["balanced"]
+BALANCED = PRESETS["balanced"]
 
 
 def shown_percent(counts: list[int], today: int, target: int = DEFAULT_TARGET) -> int:
     """Return the displayed score as a whole-number percent."""
-    score = current_score(counts, today, target, DEFAULT_BASE, BALANCED_K)
+    score = current_score(counts, today, target, DEFAULT_BASE, BALANCED)
     assert score is not None
     return round(score * 100)
 
@@ -107,8 +107,39 @@ def test_reviewing_today_forgives_yesterday():
 
 
 def test_no_history_returns_none():
-    assert current_score([], 0, DEFAULT_TARGET, DEFAULT_BASE, BALANCED_K) is None
+    assert current_score([], 0, DEFAULT_TARGET, DEFAULT_BASE, BALANCED) is None
 
 
 def test_only_today_scores_today_alone():
     assert shown_percent([], today=1) == 100
+
+
+def test_gentle_recovers_from_a_week_off_within_a_month():
+    assert final_percent([ACTIVE] * 60 + [MISSED] * 7 + [ACTIVE] * 30, "gentle") == 100
+
+
+def test_balanced_recovers_more_slowly_than_gentle():
+    assert final_percent([ACTIVE] * 60 + [MISSED] * 7 + [ACTIVE] * 30, "balanced") == 98
+
+
+def test_bootstrapping_presets_reach_100_in_a_perfect_first_month():
+    assert final_percent([ACTIVE] * 30, "balanced") == 100
+
+
+def test_challenging_starts_at_zero_and_climbs_slowly():
+    assert final_percent([ACTIVE] * 30, "challenging") == 14
+    assert final_percent([ACTIVE] * 365, "challenging") == 84
+
+
+def test_challenging_brand_new_user_starts_near_zero():
+    score = current_score([], 1, DEFAULT_TARGET, DEFAULT_BASE, PRESETS["challenging"])
+    assert score is not None
+    assert round(score * 100) == 0
+
+
+@pytest.mark.parametrize(
+    ("preset", "always_show"),
+    [("gentle", False), ("balanced", False), ("challenging", True)],
+)
+def test_only_challenging_always_shows_the_number(preset, always_show):
+    assert PRESETS[preset].always_show_number is always_show

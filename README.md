@@ -27,13 +27,15 @@ Install this plugin via AnkiWeb
 ### How the score works
 Every day gets a credit between 0 and 1. 1 means you hit your target number of reviews. 0 means you did no reviews that day. These credits impact your consistency score. Recent days have a larger impact on your score. 
 
-| Preset | Reacts |
-|---|---|
-| Gentle | slowest: small dips, slow recovery |
-| Balanced | medium |
-| Responsive | fastest: big dips, fast recovery |
+| Preset | How it reacts | Example |
+|---|---|---|
+| Gentle | Falls slowly, recovers quickly | A week off drops you to about 85%, and you're back to 100% within a month |
+| Balanced | The middle ground between Gentle and Challenging | A week off drops you to about 50%, and getting back to 100% takes about 6 weeks |
+| Challenging | Falls fast, recovers very slowly | A week off drops you to about 20%, and getting back to 100% takes about 3 years |
 
-If your score drops below 50% on Gentle or Balanced, the number is replaced with "Keep going", and before you have any reviews it shows "Get started":
+**Challenging starts at 0%** and has to be earned: studying every day gets you to about 59% after 6 months, 84% after a year, and 100% after about 3 years. This also applies to your existing history, so switching to Challenging can show a lower number than you expect.
+
+If your score drops below 50% on Gentle or Balanced, the number is replaced with "Keep going" (Challenging always shows the real number), and before you have any reviews it shows "Get started":
 
 <p align="center"><img src="screenshots/low-score-hidden-light-green.png" alt="Low score hidden behind &quot;Keep going&quot;"></p>
 
@@ -66,9 +68,9 @@ If you make a mistake, click **Restore Defaults** to start again.
 |---|---|---|
 | `style` | How the score looks | `"ring"`, `"pill"` or `"bar"` |
 | `colour_theme` | The colour | `"green"` or `"blue"` |
-| `harshness` | How fast the score reacts to missed and studied days | `"gentle"`, `"balanced"` or `"responsive"` |
+| `harshness` | How fast the score reacts to missed and studied days | `"gentle"`, `"balanced"` or `"challenging"` |
 | `cards_target` | How many cards count as a full day | a number, e.g. `20` |
-| `base_credit` | How much a day counts if you review at least one card, as a percentage | a number from `0` to `100` |
+| `base_credit` | How much a day counts if you review at least one card, as a percentage. Only matters if `cards_target` is above 1. It also sets how much a single missed day is forgiven (up to 50). **`0` turns forgiveness off.** | a number from `0` to `100` |
 | `ignore_data_before` | Ignore reviews before this date | a date like `"2026-01-31"`, or `null` to use all your history |
 | `show_on` | Where the score appears: `main` is the home screen, `deck` is each deck's screen | `true` (show) or `false` (hide) |
 
