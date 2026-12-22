@@ -2,7 +2,7 @@
 
 Adds a consistency score for Anki which tells shows you consistent you have been over the past few months. I really like having a streak but having a super long streak is stressful and I know if it resets to 0 I might lose some motivation. So I've created this plugin which makes it a bit easier for you when you lose your streak
 
-![The ring, pill and bar styles](screenshots/all-styles-light-green.png)
+<p align="center"><img src="screenshots/all-styles-light-green.png" alt="The ring, pill and bar styles"></p>
 
 ## How the score works
 Every day gets a credit between 0 and 1. 1 means you hit your target number of reviews. 0 means you did no reviews that day. These credits impact your consistency score. Recent days have a larger impact on your score. 
@@ -15,7 +15,7 @@ Every day gets a credit between 0 and 1. 1 means you hit your target number of r
 
 If your score drops below 50% on Gentle or Balanced, the number is replaced with "Keep going", and before you have any reviews it shows "Get started":
 
-![Low score hidden behind "Keep going"](screenshots/low-score-hidden-light-green.png)
+<p align="center"><img src="screenshots/low-score-hidden-light-green.png" alt="Low score hidden behind &quot;Keep going&quot;"></p>
 
 ## Installation
 Install this plugin via AnkiWeb
@@ -58,7 +58,7 @@ If you make a mistake, click **Restore Defaults** to start again.
 | `ignore_data_before` | Ignore reviews before this date | a date like `"2026-01-31"`, or `null` to use all your history |
 | `show_on` | Where the score appears: `main` is the home screen, `deck` is each deck's screen | `true` (show) or `false` (hide) |
 
-![All styles in the blue theme, dark mode](screenshots/all-styles-dark-blue.png)
+<p align="center"><img src="screenshots/all-styles-dark-blue.png" alt="All styles in the blue theme, dark mode"></p>
 
 ## Credits and license 
 Inspired by Medito consistency score. 
