@@ -4,7 +4,23 @@ Adds a consistency score for Anki which tells shows you consistent you have been
 
 <p align="center"><img src="screenshots/all-styles-light-green.png" alt="The ring, pill and bar styles"></p>
 
-## How the score works
+- [Video Demonstration](#video-demonstration)
+- [Installation](#installation)
+  - [AnkiWeb](#installation)
+- [Documentation](#documentation)
+- [Building](#building)
+- [Contributing](#contributing)
+- [License and Credits](#license-and-credits)
+
+## Video Demonstration
+Find the video explaining this plugin here
+
+## Installation
+Install this plugin via AnkiWeb
+
+## Documentation
+
+### How the score works
 Every day gets a credit between 0 and 1. 1 means you hit your target number of reviews. 0 means you did no reviews that day. These credits impact your consistency score. Recent days have a larger impact on your score. 
 
 | Preset | Reacts |
@@ -17,13 +33,7 @@ If your score drops below 50% on Gentle or Balanced, the number is replaced with
 
 <p align="center"><img src="screenshots/low-score-hidden-light-green.png" alt="Low score hidden behind &quot;Keep going&quot;"></p>
 
-## Installation
-Install this plugin via AnkiWeb
-
-## Video
-Find the video explaining this plugin here
-
-## Settings
+### Settings
 Go to **Tools → Add-ons**, select **Consistency Score**, and click **Config**. You'll see a list like this:
 
 ```json
@@ -60,5 +70,29 @@ If you make a mistake, click **Restore Defaults** to start again.
 
 <p align="center"><img src="screenshots/all-styles-dark-blue.png" alt="All styles in the blue theme, dark mode"></p>
 
-## Credits and license 
-Inspired by Medito consistency score. 
+## Building
+To build the `.ankiaddon` file yourself, run this from the repository root:
+
+```sh
+cd addon && zip -r ../consistency-score.ankiaddon . -x "meta.json" "__pycache__/*"
+```
+
+Install it from **Tools → Add-ons → Install from file**.
+
+## Contributing
+Report bugs and ideas in [GitHub Issues](https://github.com/Ahm3d-KA/Consistency-Score/issues).
+
+To work on the code, set up the development tools and run the checks:
+
+```sh
+python -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/ruff check . && .venv/bin/pyright && .venv/bin/pytest
+```
+
+Every pull request runs the same checks in CI.
+
+## License and Credits
+Inspired by Medito's consistency score.
+
+Licensed under the [GNU Affero General Public License v3.0](LICENSE).
