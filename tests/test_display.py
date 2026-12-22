@@ -1,6 +1,6 @@
 import pytest
 
-from display import RING_CIRCUMFERENCE, THEMES, pill_html, ring_html
+from display import RING_CIRCUMFERENCE, THEMES, bar_html, pill_html, ring_html
 
 HIDDEN_ROW = 'class="cs-ring-row cs-hidden"'
 
@@ -85,3 +85,34 @@ def test_pill_has_light_and_dark_shades(theme: str):
 def test_pill_does_not_get_the_ring_blur():
     html: str = pill_html(0.11, "green", message="Keep<br>going")
     assert "blur(2px)" not in html
+
+
+HIDDEN_BAR = 'class="cs-bar-row cs-hidden"'
+
+
+@pytest.mark.parametrize("theme", list(THEMES))
+@pytest.mark.parametrize("message", [None, "Keep<br>going", "Get<br>started"])
+def test_every_theme_renders_as_bar(theme: str, message: str | None):
+    html: str = bar_html(0.84, theme, message)
+    assert 'class="cs-bar-track"' in html
+
+
+def test_shown_bar_fills_to_score():
+    html: str = bar_html(0.84, "green", message=None)
+    assert "width: 84.0%" in html
+    assert ">84%<" in html
+    assert HIDDEN_BAR not in html
+
+
+def test_hidden_bar_is_full_with_message():
+    html: str = bar_html(0.11, "green", message="Keep<br>going")
+    assert HIDDEN_BAR in html
+    assert "width: 100%" in html
+    assert ">Keep going<" in html
+    assert "11%" not in html
+
+
+def test_bar_sits_in_the_pill_capsule():
+    html: str = bar_html(0.84, "green", message=None)
+    assert 'class="cs-pill"' in html
+    assert ".cs-pill {" in html

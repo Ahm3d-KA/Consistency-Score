@@ -62,6 +62,17 @@ PILL_CSS: Final = """
 </style>
 """
 
+BAR_CSS: Final = """
+<style>
+  .cs-bar-row { display: flex; justify-content: center; margin-top: 16px; }
+  .cs-bar-row .cs-pill { padding: 8px 16px; }
+  .cs-bar-track { position: relative; width: 160px; height: 10px; border-radius: 999px;
+                  overflow: hidden; background: var(--cs-track); }
+  .cs-bar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--cs-fill); }
+  .cs-hidden .cs-bar-fill { background: var(--cs-soft); filter: blur(1px); }
+</style>
+"""
+
 
 def pill_html(score: float, theme: str, message: str | None) -> str:
     """Return the pill widget for a score.
@@ -102,6 +113,42 @@ def pill_html(score: float, theme: str, message: str | None) -> str:
         </span></div>"""
 
     return PILL_CSS + theme_css + html
+
+
+def bar_html(score: float, theme: str, message: str | None) -> str:
+    """Return the bar widget (mockup B2) for a score.
+
+    The bar sits inside the same capsule as the pill.
+
+    Args:
+        score: The consistency score, between 0 and 1.
+        theme: Theme provided from user's config.
+        message: Fills the bar softly and hides the score if there is a message.
+
+    Returns:
+        The bar's CSS and HTML, ready to append to the home screen.
+    """
+    width: float = 100 if message is not None else score * 100
+
+    # Light shades by default, dark shades in night mode, like the ring and pill
+    colours: dict[str, str] = THEMES.get(theme, THEMES["green"])
+    theme_css: str = f"""<style>
+    .cs-bar-row {{ --cs-fill: {colours["fill"]}; --cs-track: {colours["track"]}; --cs-soft: {colours["soft"]}; }}
+    .nightMode .cs-bar-row {{ --cs-fill: {colours["fill_dark"]}; --cs-track: {colours["track_dark"]}; --cs-soft: {colours["soft_dark"]}; }}
+</style>"""
+
+    hidden_class: str = " cs-hidden" if message is not None else ""
+    label: str = (
+        f'<span class="cs-pill-pct">{round(score * 100)}%</span>'
+        if message is None
+        else f'<span class="cs-pill-msg">{message.replace("<br>", " ")}</span>'
+    )
+    html: str = f"""<div class="cs-bar-row{hidden_class}"><span class="cs-pill">
+        <span class="cs-bar-track"><span class="cs-bar-fill" style="width: {width}%"></span></span>
+        {label}
+    </span></div>"""
+
+    return PILL_CSS + BAR_CSS + theme_css + html
 
 
 def ring_html(score: float, theme: str, message: str | None) -> str:
