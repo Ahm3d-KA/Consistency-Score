@@ -13,6 +13,7 @@ Adds a consistency score to Anki that shows how consistent you have been over th
 - [Documentation](#documentation)
 - [Building](#building)
 - [Contributing](#contributing)
+- [Privacy](#privacy)
 - [License and Credits](#license-and-credits)
 
 ## Video Demonstration
@@ -84,6 +85,9 @@ Install it from **Tools → Add-ons → Install from file**.
 
 ## Contributing
 Report bugs and ideas in [GitHub Issues](https://github.com/Ahm3d-KA/Consistency-Score/issues).
+
+## Privacy
+This add-on never sends data anywhere. Everything is computed locally from your review log, and nothing is stored outside Anki's own add-on settings.
 
 ## License and Credits
 Inspired by Medito's consistency score.
