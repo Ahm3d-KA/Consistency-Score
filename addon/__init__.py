@@ -13,7 +13,12 @@ from aqt.utils import showInfo
 
 from .display import bar_html, pill_html, ring_html
 from .history import daily_counts
-from .scoring import PRESET_K, current_score
+from .scoring import PRESET_K, Preset, current_score
+
+
+def get_preset(config: dict[str, Any]) -> Preset:
+    """Return the configured harshness preset, falling back to Balanced."""
+    return PRESET_K.get(config.get("harshness", "balanced"), PRESET_K["balanced"])
 
 
 def compute_score(deck_id: DeckId | None) -> float | None:
@@ -41,9 +46,9 @@ def compute_score(deck_id: DeckId | None) -> float | None:
     # base converted to be between 0 and 1
     base: float = config.get("base_credit", 50) / 100
     target: int = config.get("cards_target", 1)
-    k: float = PRESET_K.get(config.get("harshness", "balanced"), PRESET_K["balanced"])
+    preset: Preset = get_preset(config)
 
-    return current_score(counts, today, target, base, k)
+    return current_score(counts, today, target, base, preset)
 
 
 def show_score() -> None:
@@ -79,7 +84,7 @@ def score_widget(config: dict[str, Any], score: float | None) -> str:
 
     if score is None:
         return widget(0, theme, "Get<br>started")
-    if score < 0.5 and config.get("harshness", "balanced") != "responsive":
+    if score < 0.5 and not get_preset(config).always_show_number:
         return widget(score, theme, "Keep<br>going")
     return widget(score, theme, None)
 

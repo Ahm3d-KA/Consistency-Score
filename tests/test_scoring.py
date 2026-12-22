@@ -67,14 +67,14 @@ def test_day_31_is_first_smoothed_day():
 
 
 @pytest.mark.parametrize(
-    ("preset", "expected"), [("gentle", 70), ("balanced", 48), ("responsive", 21)]
+    ("preset", "expected"), [("gentle", 85), ("balanced", 48), ("challenging", 5)]
 )
 def test_week_break_after_two_months(preset, expected):
     assert final_percent([ACTIVE] * 60 + [MISSED] * 7, preset) == expected
 
 
 @pytest.mark.parametrize(
-    ("preset", "expected"), [("gentle", 21), ("balanced", 4), ("responsive", 0)]
+    ("preset", "expected"), [("gentle", 50), ("balanced", 4), ("challenging", 0)]
 )
 def test_month_break_after_two_months(preset, expected):
     assert final_percent([ACTIVE] * 60 + [MISSED] * 30, preset) == expected
@@ -112,3 +112,34 @@ def test_no_history_returns_none():
 
 def test_only_today_scores_today_alone():
     assert shown_percent([], today=1) == 100
+
+
+def test_gentle_recovers_from_a_week_off_within_a_month():
+    assert final_percent([ACTIVE] * 60 + [MISSED] * 7 + [ACTIVE] * 30, "gentle") == 100
+
+
+def test_balanced_recovers_more_slowly_than_gentle():
+    assert final_percent([ACTIVE] * 60 + [MISSED] * 7 + [ACTIVE] * 30, "balanced") == 98
+
+
+def test_bootstrapping_presets_reach_100_in_a_perfect_first_month():
+    assert final_percent([ACTIVE] * 30, "balanced") == 100
+
+
+def test_challenging_starts_at_zero_and_climbs_slowly():
+    assert final_percent([ACTIVE] * 30, "challenging") == 14
+    assert final_percent([ACTIVE] * 365, "challenging") == 84
+
+
+def test_challenging_brand_new_user_starts_near_zero():
+    score = current_score([], 1, DEFAULT_TARGET, DEFAULT_BASE, PRESET_K["challenging"])
+    assert score is not None
+    assert round(score * 100) == 0
+
+
+@pytest.mark.parametrize(
+    ("preset", "always_show"),
+    [("gentle", False), ("balanced", False), ("challenging", True)],
+)
+def test_only_challenging_always_shows_the_number(preset, always_show):
+    assert PRESET_K[preset].always_show_number is always_show
