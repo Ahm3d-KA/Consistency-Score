@@ -55,16 +55,18 @@ def show_score() -> None:
         showInfo(f"Consistency percentage: {round(score * 100)}%")
 
 
-def on_home_render(deck_browser: DeckBrowser, content: DeckBrowserContent) -> None:
-    """Render consistency score graph on home page."""
-    # If user sets show ring to false in settings it should not appear
-    config: dict[str, Any] | None = mw.addonManager.getConfig(__name__)
-    if config is None or not config.get("show_on", {}).get("main", True):
-        return
+def score_widget(config: dict[str, Any], score: float | None) -> str:
+    """Return the HTML for the chosen display style and score.
 
-    score: float | None = compute_score()
+    Args:
+        config: The add-on's settings, for the style, colour theme and preset.
+        score: The consistency score between 0 and 1, or None if there is no
+            history yet.
+
+    Returns:
+        The widget's CSS and HTML, ready to append to a screen.
+    """
     theme: str = config.get("colour_theme", "green")
-
     widgets: dict[str, Callable[[float, str, str | None], str]] = {
         "ring": ring_html,
         "pill": pill_html,
@@ -75,15 +77,23 @@ def on_home_render(deck_browser: DeckBrowser, content: DeckBrowserContent) -> No
     )
 
     if score is None:
-        content.stats += widget(0, theme, "Get<br>started")
-    elif score < 0.5 and config.get("harshness", "balanced") != "strict":
-        content.stats += widget(score, theme, "Keep<br>going")
-    else:
-        content.stats += widget(score, theme, None)
+        return widget(0, theme, "Get<br>started")
+    if score < 0.5 and config.get("harshness", "balanced") != "strict":
+        return widget(score, theme, "Keep<br>going")
+    return widget(score, theme, None)
+
+
+def on_home_render(deck_browser: DeckBrowser, content: DeckBrowserContent) -> None:
+    """Render consistency score graph on home page."""
+    # If user sets show ring to false in settings it should not appear
+    config: dict[str, Any] | None = mw.addonManager.getConfig(__name__)
+    if config is None or not config.get("show_on", {}).get("main", True):
+        return
+
+    content.stats += score_widget(config, compute_score())
 
 
 gui_hooks.deck_browser_will_render_content.append(on_home_render)
-
 
 action = QAction("Consistency Score", mw)
 qconnect(action.triggered, show_score)
