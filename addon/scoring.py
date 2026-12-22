@@ -24,7 +24,7 @@ class Preset(NamedTuple):
     always_show_number: bool
 
 
-PRESET_K: Final = {
+PRESETS: Final = {
     "gentle": Preset(0.0228, 0.20, True, False),
     "balanced": Preset(0.10, 0.10, True, False),
     "challenging": Preset(0.20, 0.005, False, True),
@@ -69,7 +69,7 @@ def daily_scores(credits: list[float], preset: Preset) -> list[float]:
 
     Args:
         credits: Day credits from ``day_credits``, oldest first.
-        preset: The harshness preset from ``PRESET_K``, giving the fall and
+        preset: The harshness preset from ``PRESETS``, giving the fall and
             rise speeds and whether to bootstrap.
 
     Returns:
@@ -105,7 +105,7 @@ def current_score(
         today: Cards reviewed so far today.
         target: Cards needed in a day for full credit. At least 1.
         base: Minimum credit for any active day, as a fraction.
-        preset: The harshness preset from ``PRESET_K``, passed on to
+        preset: The harshness preset from ``PRESETS``, passed on to
             ``daily_scores``.
 
     Returns:

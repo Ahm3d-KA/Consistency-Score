@@ -13,12 +13,12 @@ from aqt.utils import showInfo
 
 from .display import bar_html, pill_html, ring_html
 from .history import daily_counts
-from .scoring import PRESET_K, Preset, current_score
+from .scoring import PRESETS, Preset, current_score
 
 
 def get_preset(config: dict[str, Any]) -> Preset:
     """Return the configured harshness preset, falling back to Balanced."""
-    return PRESET_K.get(config.get("harshness", "balanced"), PRESET_K["balanced"])
+    return PRESETS.get(config.get("harshness", "balanced"), PRESETS["balanced"])
 
 
 def compute_score(deck_id: DeckId | None) -> float | None:
