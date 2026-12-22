@@ -41,18 +41,20 @@ RING_CSS: Final = """
 """
 
 
-def ring_html(score: float, theme: str, hide_score: bool) -> str:
+def ring_html(score: float, theme: str, message: str | None) -> str:
     """Return the ring widget (mockup A2) for a score.
 
     Args:
         score: The consistency score, between 0 and 1.
         theme: Theme provided from user's config.
-        hide_score: Blurs ring and hides score if true
+        message: Blurs ring and hides score if there is a message
 
     Returns:
         The ring's CSS and HTML, ready to append to the home screen.
     """
-    filled: float = RING_CIRCUMFERENCE if hide_score else score * RING_CIRCUMFERENCE
+    filled: float = (
+        score * RING_CIRCUMFERENCE if message is None else RING_CIRCUMFERENCE
+    )
 
     # Setting the theme and updating the CSS, use green theme if invalid key
     colours: dict[str, str] = THEMES.get(theme, THEMES["green"])
@@ -61,8 +63,8 @@ def ring_html(score: float, theme: str, hide_score: bool) -> str:
     .nightMode .cs-ring-row {{ --cs-fill: {colours["fill_dark"]}; --cs-track: {colours["track_dark"]}; --cs-soft: {colours["soft_dark"]}; }}
 </style>"""
 
-    # Blur ring if hide_score is true
-    hidden_class: str = " cs-hidden" if hide_score else ""
+    # Blur ring if there is a message to display
+    hidden_class: str = " cs-hidden" if message is not None else ""
 
     percent: int = round(score * 100)
     html: str = f"""<div class="cs-ring-row{hidden_class}">
@@ -71,7 +73,7 @@ def ring_html(score: float, theme: str, hide_score: bool) -> str:
             <circle class="cs-track" cx="50" cy="50" r="{RING_RADIUS}"/>
             <circle class="cs-fill" cx="50" cy="50" r="{RING_RADIUS}" stroke-dasharray="{filled} {RING_CIRCUMFERENCE}"/>
             </svg>
-            <b>{"Keep<br>going" if hide_score else percent}</b>
+            <b>{percent if message is None else message}</b>
         </div>
         </div>"""
 
