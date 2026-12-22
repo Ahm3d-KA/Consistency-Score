@@ -6,18 +6,18 @@ from typing import Final
 THEMES: Final = {
     "green": {
         "fill": "#26933a",
-        "soft": "#35b24b",
+        "soft": "#c2f0c9",
         "track": "#e0f8e4",
         "fill_dark": "#5bcd6f",
-        "soft_dark": "#26933a",
+        "soft_dark": "#1f5c2b",
         "track_dark": "#1b4c25",
     },
     "blue": {
         "fill": "#006acb",
-        "soft": "#0a88ed",
+        "soft": "#b9ddfe",
         "track": "#dfeeff",
         "fill_dark": "#34a3fc",
-        "soft_dark": "#006acb",
+        "soft_dark": "#054887",
         "track_dark": "#0a3d70",
     },
 }
@@ -32,44 +32,45 @@ RING_CSS: Final = """
   .cs-ring circle { fill: none; stroke-width: 14; }
   .cs-ring .cs-track { stroke: var(--cs-track); }
   .cs-ring .cs-fill { stroke: var(--cs-fill); stroke-linecap: round; }
+  .cs-hidden .cs-fill { stroke: var(--cs-soft); }
   .cs-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 20px; }
-  .cs-title { font-size: 17px; font-weight: 600; }
-  .cs-line { opacity: 0.7; }
+  .cs-hidden b { font-size: 11.5px; line-height: 1.15; text-align: center; }
+  .cs-hidden svg { filter: blur(2px); }
 </style>
 """
 
 
-def ring_html(score: float, theme: str) -> str:
+def ring_html(score: float, theme: str, hide_score: bool) -> str:
     """Return the ring widget (mockup A2) for a score.
 
     Args:
         score: The consistency score, between 0 and 1.
         theme: Theme provided from user's config.
+        hide_score: Blurs ring and hides score if true
 
     Returns:
         The ring's CSS and HTML, ready to append to the home screen.
     """
-    filled: float = score * RING_CIRCUMFERENCE
+    filled: float = RING_CIRCUMFERENCE if hide_score else score * RING_CIRCUMFERENCE
 
     # Setting the theme and updating the CSS, use green theme if invalid key
     colours: dict[str, str] = THEMES.get(theme, THEMES["green"])
     theme_css: str = f"""<style>
-    .cs-ring-row {{ --cs-fill: {colours["fill"]}; --cs-track: {colours["track"]}; }}
-    .nightMode .cs-ring-row {{ --cs-fill: {colours["fill_dark"]}; --cs-track: {colours["track_dark"]}; }}
+    .cs-ring-row {{ --cs-fill: {colours["fill"]}; --cs-track: {colours["track"]}; --cs-soft: {colours["soft"]}; }}
+    .nightMode .cs-ring-row {{ --cs-fill: {colours["fill_dark"]}; --cs-track: {colours["track_dark"]}; --cs-soft: {colours["soft_dark"]}; }}
 </style>"""
 
+    # Blur ring if hide_score is true
+    hidden_class: str = " cs-hidden" if hide_score else ""
+
     percent: int = round(score * 100)
-    html: str = f"""<div class="cs-ring-row">
+    html: str = f"""<div class="cs-ring-row{hidden_class}">
         <div class="cs-ring">
             <svg width="76" height="76" viewBox="0 0 100 100">
             <circle class="cs-track" cx="50" cy="50" r="{RING_RADIUS}"/>
             <circle class="cs-fill" cx="50" cy="50" r="{RING_RADIUS}" stroke-dasharray="{filled} {RING_CIRCUMFERENCE}"/>
             </svg>
-            <b>{percent}</b>
-        </div>
-        <div>
-            <div class="cs-title">Consistency</div>
-            <div class="cs-line">Keep showing up</div>
+            <b>{"Keep<br>going" if hide_score else percent}</b>
         </div>
         </div>"""
 

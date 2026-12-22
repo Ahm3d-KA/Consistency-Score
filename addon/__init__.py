@@ -64,7 +64,12 @@ def on_home_render(deck_browser: DeckBrowser, content: DeckBrowserContent) -> No
     score: float | None = compute_score()
 
     if score is not None:
-        content.stats += ring_html(score, config.get("colour_theme", "green"))
+        hide_score: bool = (
+            score < 0.5 and config.get("harshness", "balanced") != "strict"
+        )
+        content.stats += ring_html(
+            score, config.get("colour_theme", "green"), hide_score
+        )
 
 
 gui_hooks.deck_browser_will_render_content.append(on_home_render)
