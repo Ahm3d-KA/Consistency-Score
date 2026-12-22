@@ -30,7 +30,7 @@ Every day gets a credit between 0 and 1. 1 means you hit your target number of r
 | Preset | How it reacts | Example |
 |---|---|---|
 | Gentle | Falls slowly, recovers quickly | A week off drops you to about 85%, and you're back to 100% within a month |
-| Balanced | Falls and recovers at the same pace | A week off drops you to about 50%, and recovery takes about 6 weeks |
+| Balanced | The middle ground between Gentle and Challenging | A week off drops you to about 50%, and getting back to 100% takes about 6 weeks |
 | Challenging | Falls fast, recovers very slowly | A week off drops you to about 20%, and getting back to 100% takes about 3 years |
 
 **Challenging starts at 0%** and has to be earned: studying every day gets you to about 59% after 6 months, 84% after a year, and 100% after about 3 years. This also applies to your existing history, so switching to Challenging can show a lower number than you expect.

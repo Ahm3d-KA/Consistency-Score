@@ -12,7 +12,7 @@ If something breaks, click Restore Defaults.
 
 ### What each setting does
 
-- **`harshness`**: how your score reacts to missed and studied days: `"gentle"` (falls slowly, recovers quickly), `"balanced"` (falls and recovers at the same pace) or `"challenging"` (falls fast, recovers very slowly). Challenging starts at 0% and always shows the number. It replays your whole history from 0%, so switching to it can show a much lower number than you expect.
+- **`harshness`**: how your score reacts to missed and studied days: `"gentle"` (falls slowly, recovers quickly), `"balanced"` (the middle ground between the two) or `"challenging"` (falls fast, recovers very slowly). Challenging starts at 0% and always shows the number. It replays your whole history from 0%, so switching to it can show a much lower number than you expect.
 - **`cards_target`**: how many cards you need to review in a day to get maximum credit.
 - **`base_credit`**: the minimum credit (0 to 100) a day earns if you review at least one card. It only matters if `cards_target` is above 1. It also sets how much a single missed day is forgiven: a lone missed day between two study days counts as `base_credit`, up to 50. **Setting it to `0` turns forgiveness off**, so every missed day counts as 0.
 - **`style`**: how the score is shown: `"ring"`, `"pill"` (a compact capsule) or `"bar"` (a progress bar).
