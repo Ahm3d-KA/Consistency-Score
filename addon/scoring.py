@@ -4,7 +4,7 @@ from typing import Final
 
 MAX_FORGIVEN_CREDIT: Final = 0.5
 BOOTSTRAP_DAYS: Final = 30
-PRESET_K: Final = {"gentle": 0.05, "balanced": 0.10, "strict": 0.20}
+PRESET_K: Final = {"gentle": 0.05, "balanced": 0.10, "responsive": 0.20}
 
 
 def day_credits(counts: list[int], target: int, base: float) -> list[float]:

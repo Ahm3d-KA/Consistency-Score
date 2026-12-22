@@ -79,7 +79,7 @@ def score_widget(config: dict[str, Any], score: float | None) -> str:
 
     if score is None:
         return widget(0, theme, "Get<br>started")
-    if score < 0.5 and config.get("harshness", "balanced") != "strict":
+    if score < 0.5 and config.get("harshness", "balanced") != "responsive":
         return widget(score, theme, "Keep<br>going")
     return widget(score, theme, None)
 

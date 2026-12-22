@@ -67,14 +67,14 @@ def test_day_31_is_first_smoothed_day():
 
 
 @pytest.mark.parametrize(
-    ("preset", "expected"), [("gentle", 70), ("balanced", 48), ("strict", 21)]
+    ("preset", "expected"), [("gentle", 70), ("balanced", 48), ("responsive", 21)]
 )
 def test_week_break_after_two_months(preset, expected):
     assert final_percent([ACTIVE] * 60 + [MISSED] * 7, preset) == expected
 
 
 @pytest.mark.parametrize(
-    ("preset", "expected"), [("gentle", 21), ("balanced", 4), ("strict", 0)]
+    ("preset", "expected"), [("gentle", 21), ("balanced", 4), ("responsive", 0)]
 )
 def test_month_break_after_two_months(preset, expected):
     assert final_percent([ACTIVE] * 60 + [MISSED] * 30, preset) == expected
