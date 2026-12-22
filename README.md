@@ -24,17 +24,39 @@ Install this plugin via AnkiWeb
 Find the video explaining this plugin here
 
 ## Settings
-Open Tools → Add-ons → Consistency Score → Config to change these.
+Go to **Tools → Add-ons**, select **Consistency Score**, and click **Config**. You'll see a list like this:
 
-| Setting | What it does |
-|---|---|
-| `harshness` | How fast the score reacts: `"gentle"`, `"balanced"` or `"responsive"` |
-| `cards_target` | Cards per day that count as a full day |
-| `base_credit` | How much (0–100%) a day counts if you review at least one card |
-| `ignore_data_before` | Ignore reviews before a date, e.g. `"2026-01-31"`, or `null` for all history |
-| `colour_theme` | `"green"` or `"blue"` |
-| `style` | `"ring"`, `"pill"` or `"bar"` |
-| `show_on` | Turn the score on or off for the home screen (`main`) and deck screens (`deck`) |
+```json
+{
+    "base_credit": 50,
+    "cards_target": 1,
+    "colour_theme": "green",
+    "harshness": "balanced",
+    "ignore_data_before": null,
+    "show_on": {"deck": true, "main": true, "stats": true},
+    "style": "ring"
+}
+```
+
+To change a setting, only edit the value after the colon, then click **OK**. A few rules keep it working:
+
+- **Words go in quotes:** `"blue"`, not `blue`.
+- **Numbers have no quotes:** `20`, not `"20"`.
+- **On/off is `true` or `false`**, lowercase and without quotes.
+- **`null` means "not set".**
+- **Don't delete the commas** at the ends of lines.
+
+If you make a mistake, click **Restore Defaults** to start again.
+
+| Setting | What it does | Values |
+|---|---|---|
+| `style` | How the score looks | `"ring"`, `"pill"` or `"bar"` |
+| `colour_theme` | The colour | `"green"` or `"blue"` |
+| `harshness` | How fast the score reacts to missed and studied days | `"gentle"`, `"balanced"` or `"responsive"` |
+| `cards_target` | How many cards count as a full day | a number, e.g. `20` |
+| `base_credit` | How much a day counts if you review at least one card, as a percentage | a number from `0` to `100` |
+| `ignore_data_before` | Ignore reviews before this date | a date like `"2026-01-31"`, or `null` to use all your history |
+| `show_on` | Where the score appears: `main` is the home screen, `deck` is each deck's screen | `true` (show) or `false` (hide) |
 
 ![All styles in the blue theme, dark mode](screenshots/all-styles-dark-blue.png)
 
