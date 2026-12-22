@@ -9,7 +9,7 @@ from aqt.deckbrowser import DeckBrowser, DeckBrowserContent
 from aqt.qt import QAction, qconnect
 from aqt.utils import showInfo
 
-from .display import pill_html, ring_html
+from .display import bar_html, pill_html, ring_html
 from .history import daily_counts
 from .scoring import PRESET_K, current_score
 
@@ -65,8 +65,13 @@ def on_home_render(deck_browser: DeckBrowser, content: DeckBrowserContent) -> No
     score: float | None = compute_score()
     theme: str = config.get("colour_theme", "green")
 
-    widget: Callable[[float, str, str | None], str] = (
-        pill_html if config.get("style", "ring") == "pill" else ring_html
+    widgets: dict[str, Callable[[float, str, str | None], str]] = {
+        "ring": ring_html,
+        "pill": pill_html,
+        "bar": bar_html,
+    }
+    widget: Callable[[float, str, str | None], str] = widgets.get(
+        config.get("style", "ring"), ring_html
     )
 
     if score is None:
