@@ -10,7 +10,7 @@ Every day gets a credit between 0 and 1. 1 means you hit your target number of r
 | Preset | Reacts |
 |---|---|
 | Gentle | slowest: small dips, slow recovery |
-| Balanced | medium (Medito's value) |
+| Balanced | medium |
 | Responsive | fastest: big dips, fast recovery |
 
 If your score drops below 50% on Gentle or Balanced, the number is replaced with "Keep going", and before you have any reviews it shows "Get started":
