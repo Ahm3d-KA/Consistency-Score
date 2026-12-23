@@ -137,9 +137,17 @@ def test_challenging_brand_new_user_starts_near_zero():
     assert round(score * 100) == 0
 
 
-@pytest.mark.parametrize(
-    ("preset", "always_show"),
-    [("gentle", False), ("balanced", False), ("challenging", True)],
-)
-def test_only_challenging_always_shows_the_number(preset, always_show):
-    assert PRESETS[preset].always_show_number is always_show
+def test_impossible_takes_about_10_years_of_daily_study_to_reach_100():
+    assert final_percent([ACTIVE] * 365, "impossible") == 41
+    assert final_percent([ACTIVE] * 3640, "impossible") == 99
+    assert final_percent([ACTIVE] * 3652, "impossible") == 100
+
+
+def test_impossible_starts_at_zero():
+    score = current_score([], 1, DEFAULT_TARGET, DEFAULT_BASE, PRESETS["impossible"])
+    assert score is not None
+    assert round(score * 100) == 0
+
+
+def test_impossible_falls_as_fast_as_challenging():
+    assert PRESETS["impossible"].fall == PRESETS["challenging"].fall

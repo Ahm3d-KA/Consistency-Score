@@ -14,20 +14,18 @@ class Preset(NamedTuple):
         rise: Smoothing speed on days whose credit is above the current score.
         bootstrap: Whether the first ``BOOTSTRAP_DAYS`` are a plain average.
             False makes the score start at 0% and blend from day 1.
-        always_show_number: Whether the number stays visible below 50%
-            instead of being replaced with "Keep going".
     """
 
     fall: float
     rise: float
     bootstrap: bool  # false for challenging: start at 0%
-    always_show_number: bool
 
 
 PRESETS: Final = {
-    "gentle": Preset(0.0228, 0.20, True, False),
-    "balanced": Preset(0.10, 0.10, True, False),
-    "challenging": Preset(0.20, 0.005, False, True),
+    "gentle": Preset(0.0228, 0.20, True),
+    "balanced": Preset(0.10, 0.10, True),
+    "challenging": Preset(0.20, 0.005, False),
+    "impossible": Preset(0.20, 0.00145, False),
 }
 
 

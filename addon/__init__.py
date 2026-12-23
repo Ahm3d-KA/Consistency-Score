@@ -65,7 +65,8 @@ def score_widget(config: dict[str, Any], score: float | None) -> str:
     """Return the HTML for the chosen display style and score.
 
     Args:
-        config: The add-on's settings, for the style, colour theme and preset.
+        config: The add-on's settings, for the style, colour theme and whether
+            to hide low scores (``hide_low_score``).
         score: The consistency score between 0 and 1, or None if there is no
             history yet.
 
@@ -84,7 +85,7 @@ def score_widget(config: dict[str, Any], score: float | None) -> str:
 
     if score is None:
         return widget(0, theme, "Get<br>started")
-    if score < 0.5 and not get_preset(config).always_show_number:
+    if score < 0.5 and config.get("hide_low_score") is True:
         return widget(score, theme, "Keep<br>going")
     return widget(score, theme, None)
 
