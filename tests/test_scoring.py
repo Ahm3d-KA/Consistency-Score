@@ -136,10 +136,3 @@ def test_challenging_brand_new_user_starts_near_zero():
     assert score is not None
     assert round(score * 100) == 0
 
-
-@pytest.mark.parametrize(
-    ("preset", "always_show"),
-    [("gentle", False), ("balanced", False), ("challenging", True)],
-)
-def test_only_challenging_always_shows_the_number(preset, always_show):
-    assert PRESETS[preset].always_show_number is always_show

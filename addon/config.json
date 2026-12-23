@@ -2,6 +2,7 @@
   "harshness": "balanced",
   "cards_target": 1,
   "base_credit": 50,
+  "hide_low_score": false,
   "ignore_data_before": null,
   "colour_theme": "green",
   "style": "ring",
