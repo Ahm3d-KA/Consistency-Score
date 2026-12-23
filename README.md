@@ -31,7 +31,7 @@ Every day gets a credit between 0 and 1. 1 means you hit your target number of r
 | Balanced | The middle ground between Gentle and Challenging | A week off drops you to about 50%, and getting back to 100% takes about 6 weeks |
 | Challenging | Falls fast, recovers very slowly | A week off drops you to about 20%, and getting back to 100% takes about 3 years |
 
-**Challenging starts at 0%** and has to be earned: studying every day gets you to about 59% after 6 months, 84% after a year, and 100% after about 3 years. This also applies to your existing history, so switching to Challenging can show a lower number than you expect.
+Your score is worked out from your first review, not from when you install the add-on or change preset. Gentle and Balanced use a simple average for your first 30 days, so a perfect start shows 100% straight away. Challenging skips that and starts at 0%: studying every day gets you to about 59% after 6 months, 84% after a year, and 100% after about 3 years. Because your whole history is used, switching to Challenging can show a lower number than you expect. To start counting from a later date, set ignore_data_before.
 
 If your score drops below 50% on Gentle or Balanced, the number is replaced with "Keep going" (Challenging always shows the real number), and before you have any reviews it shows "Get started":
 
