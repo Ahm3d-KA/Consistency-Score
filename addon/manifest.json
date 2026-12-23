@@ -1,6 +1,6 @@
 {
   "name": "Consistency Score",
   "package": "consistencyscore",
-  "min_point_version": 261100,
+  "min_point_version": 260500,
   "human_version": "0.1.0"
 }
