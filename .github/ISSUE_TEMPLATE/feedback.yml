@@ -4,7 +4,7 @@ labels: ["question"]
 body:
   - type: markdown
     attributes:
-      value: Thanks for trying Consistency Score. Honest answers help most, especially "this feels off".
+      value: Thanks for trying my plugin. Try to give constructive criticism if you can.
   - type: dropdown
     id: preset
     attributes:
@@ -20,6 +20,12 @@ body:
     validations:
       required: true
   - type: textarea
+    id: keep-using
+    attributes:
+      label: Do you think you will keep using the plugin? Why?
+    validations:
+      required: true
+  - type: textarea
     id: preset-feel
     attributes:
       label: How does your preset feel after a missed day or a break?
@@ -29,6 +35,10 @@ body:
     attributes:
       label: Which display style do you use?
       options: ["ring", "pill", "bar"]
+  - type: textarea
+    id: needs-fixing
+    attributes:
+      label: Anything that needs fixing?
   - type: textarea
     id: anything-else
     attributes:
