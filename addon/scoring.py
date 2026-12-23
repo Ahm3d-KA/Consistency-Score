@@ -25,7 +25,7 @@ PRESETS: Final = {
     "gentle": Preset(0.0228, 0.20, True),
     "balanced": Preset(0.10, 0.10, True),
     "challenging": Preset(0.20, 0.005, False),
-    "insane": Preset(0.20, 0.00145, False),
+    "impossible": Preset(0.20, 0.00145, False),
 }
 
 
