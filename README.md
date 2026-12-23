@@ -1,6 +1,6 @@
 # Consistency Score for Anki
 
-Adds a consistency score to Anki that shows how consistent you have been over the past few months. I really like having a streak, but a super long streak is stressful, and I know if it resets to 0 I might lose some motivation. So I've created this plugin, which makes it a bit easier for you when you lose your streak.
+Adds a consistency score to Anki that shows how consistent you have been over the past few months. I really like having a streak, but a super long streak is stressful, and I know if it resets to 0 I might lose some motivation. So I've created this plugin, which makes it a bit easier for you when you lose your streak!
 
 <p align="center"><img src="screenshots/all-styles-light-green.png" alt="The ring, pill and bar styles"><br>
 <em>Three display styles: ring, pill and bar</em></p>
@@ -23,7 +23,7 @@ Install this plugin via AnkiWeb
 ## Documentation
 
 ### How the score works
-Every day gets a credit between 0 and 1. 1 means you hit your target number of reviews. 0 means you did no reviews that day. These credits impact your consistency score. Recent days have a larger impact on your score. 
+Every day gets a credit between 0 and 1. 1 means you hit your target number of reviews. 0 means you did no reviews that day. These credits impact your consistency score. Recent days have a bigger impact on your score. 
 
 | Preset | How it reacts | Example |
 |---|---|---|
@@ -31,9 +31,9 @@ Every day gets a credit between 0 and 1. 1 means you hit your target number of r
 | Balanced | The middle ground between Gentle and Challenging | A week off drops you to about 50%, and getting back to 100% takes about 6 weeks |
 | Challenging | Falls fast, recovers very slowly | A week off drops you to about 20%, and getting back to 100% takes about 3 years |
 
-Your score is worked out from your first review, not from when you install the add-on or change preset. Gentle and Balanced use a simple average for your first 30 days, so a perfect start shows 100% straight away. Challenging skips that and starts at 0%: studying every day gets you to about 59% after 6 months, 84% after a year, and 100% after about 3 years. Because your whole history is used, switching to Challenging can show a lower number than you expect. To start counting from a later date, set ignore_data_before.
+Your score is worked out from your first review (back when you first installed Anki), not from when you install the add-on or change preset. Gentle and Balanced use a simple average for your first 30 days, so a perfect start shows 100% straight away. Challenging skips that and starts at 0%. It takes 3 years of pretty much perfect consistency to get to 100% with Challenging 😂. To start counting from a later date, set ignore_data_before.
 
-If your score drops below 50% on Gentle or Balanced, the number is replaced with "Keep going" (Challenging always shows the real number), and before you have any reviews it shows "Get started":
+If you set `hide_low_score` to `true`, a score below 50% is replaced with "Keep going" on every preset (low cortisol).
 
 <p align="center"><img src="screenshots/low-score-hidden-light-green.png" alt="Low score hidden behind &quot;Keep going&quot;"></p>
 
@@ -46,6 +46,7 @@ Go to **Tools → Add-ons**, select **Consistency Score**, and click **Config**.
     "cards_target": 1,
     "colour_theme": "green",
     "harshness": "balanced",
+    "hide_low_score": false,
     "ignore_data_before": null,
     "show_on": {"deck": true, "main": true, "stats": true},
     "style": "ring"
@@ -67,6 +68,7 @@ If you make a mistake, click **Restore Defaults** to start again.
 | `style` | How the score looks | `"ring"`, `"pill"` or `"bar"` |
 | `colour_theme` | The colour | `"green"` or `"blue"` |
 | `harshness` | How fast the score reacts to missed and studied days | `"gentle"`, `"balanced"` or `"challenging"` |
+| `hide_low_score` | Replace scores below 50% with "Keep going" | `true` or `false` (the default) |
 | `cards_target` | How many cards count as a full day | a number, e.g. `20` |
 | `base_credit` | How much a day counts if you review at least one card, as a percentage. Only matters if `cards_target` is above 1. It also sets how much a single missed day is forgiven (up to 50). **`0` turns forgiveness off.** | a number from `0` to `100` |
 | `ignore_data_before` | Ignore reviews before this date | a date like `"2026-01-31"` which is in the format  YYYY-MM-DD, or `null` to use all your history |
