@@ -68,7 +68,7 @@ If you make a mistake, click **Restore Defaults** to start again.
 |---|---|---|
 | `style` | How the score looks | `"ring"`, `"pill"` or `"bar"` |
 | `colour_theme` | The colour | `"green"` or `"blue"` |
-| `harshness` | How fast the score reacts to missed and studied days | `"gentle"`, `"balanced"` or `"challenging"` |
+| `harshness` | How fast the score reacts to missed and studied days | `"gentle"`, `"balanced"`, `"challenging"` or `"impossible"` |
 | `hide_low_score` | Replace scores below 50% with "Keep going" | `true` or `false` (the default) |
 | `cards_target` | How many cards count as a full day | a number, e.g. `20` |
 | `base_credit` | How much a day counts if you review at least one card, as a percentage. Only matters if `cards_target` is above 1. It also sets how much a single missed day is forgiven (up to 50). **`0` turns forgiveness off.** | a number from `0` to `100` |
