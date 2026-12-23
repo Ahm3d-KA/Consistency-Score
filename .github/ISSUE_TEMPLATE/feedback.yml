@@ -1,0 +1,46 @@
+name: Feedback
+description: Tell us how the score feels to use
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for trying my plugin. Try to give constructive criticism if you can.
+  - type: dropdown
+    id: preset
+    attributes:
+      label: Which preset do you use?
+      options: ["gentle", "balanced", "challenging"]
+    validations:
+      required: true
+  - type: dropdown
+    id: fair
+    attributes:
+      label: Does your score feel fair?
+      options: ["Yes", "Too high", "Too low", "It jumps around too much"]
+    validations:
+      required: true
+  - type: textarea
+    id: keep-using
+    attributes:
+      label: Do you think you will keep using the plugin? Why?
+    validations:
+      required: true
+  - type: textarea
+    id: preset-feel
+    attributes:
+      label: How does your preset feel after a missed day or a break?
+      description: For example, is Gentle forgiving enough, or does Challenging feel motivating or crushing?
+  - type: dropdown
+    id: style
+    attributes:
+      label: Which display style do you use?
+      options: ["ring", "pill", "bar"]
+  - type: textarea
+    id: needs-fixing
+    attributes:
+      label: Anything that needs fixing?
+  - type: textarea
+    id: anything-else
+    attributes:
+      label: Anything else?
+      description: Ideas, confusing parts, or things you'd change.
