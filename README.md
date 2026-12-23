@@ -32,7 +32,9 @@ Every day gets a credit between 0 and 1. 1 means you hit your target number of r
 | Challenging | Drops fast, recovers very slowly | A week off drops you to about 20%, and getting back to 100% takes about 3 years |
 | Impossible | Drops ruthlessly, recovers over years|  A week off drops you to about 20%, and getting back to 100% takes about 10 years |
 
-Your score is worked out from your first review (back when you first installed Anki), not from when you install the add-on or change preset. Gentle and Balanced use a simple average for your first 30 days, so a perfect start shows 100% straight away. Challenging and Impossible skip that and starts at 0%. It takes a decade of pretty much perfect consistency to get to 100% with Impossible 😂.
+Your score is worked out from your first review (back when you first installed Anki), not from when you install the add-on or change preset. Gentle and Balanced use a simple average for your first 30 days, so a perfect start shows 100% straight away. Challenging and Impossible skip that and start at 0%. It takes a decade of pretty much perfect consistency to get to 100% with Impossible 😂.
+
+On Balanced, your score is kind of like the percentage of days you have studied recently, with the last 2 weeks counting the most. Today is weighted at 10% and a day from one month ago is weighted at around 0.5%.
 
 If you set `hide_low_score` to `true`, a score below 50% is replaced with "Keep going" on every preset (low cortisol).
 
