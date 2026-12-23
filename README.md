@@ -69,7 +69,7 @@ If you make a mistake, click **Restore Defaults** to start again.
 | `harshness` | How fast the score reacts to missed and studied days | `"gentle"`, `"balanced"` or `"challenging"` |
 | `cards_target` | How many cards count as a full day | a number, e.g. `20` |
 | `base_credit` | How much a day counts if you review at least one card, as a percentage. Only matters if `cards_target` is above 1. It also sets how much a single missed day is forgiven (up to 50). **`0` turns forgiveness off.** | a number from `0` to `100` |
-| `ignore_data_before` | Ignore reviews before this date | a date like `"2026-01-31"`, or `null` to use all your history |
+| `ignore_data_before` | Ignore reviews before this date | a date like `"2026-01-31"` which is in the format  YYYY-MM-DD, or `null` to use all your history |
 | `show_on` | Where the score appears: `main` is the home screen, `deck` is each deck's screen | `true` (show) or `false` (hide) |
 
 <p align="center"><img src="screenshots/all-styles-dark-blue.png" alt="All styles in the blue theme, dark mode"></p>
