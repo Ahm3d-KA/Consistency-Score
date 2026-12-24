@@ -18,7 +18,7 @@ Adds a consistency score to Anki that shows how consistent you have been over th
 Find the video explaining this plugin here
 
 ## Installation
-Install this plugin via AnkiWeb
+Install this plugin via [AnkiWeb](https://ankiweb.net/shared/info/240355442)
 
 ## Documentation
 
